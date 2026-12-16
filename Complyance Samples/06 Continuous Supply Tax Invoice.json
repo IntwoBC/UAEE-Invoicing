@@ -1,0 +1,176 @@
+{
+  "country": "AE",
+  "environment": "sandbox",
+  "purpose": "invoicing",
+  "source": "aditum-bc:1.0.0",
+  "documentType": {
+    "base": "tax_invoice",
+    "modifiers": [
+      "continuous_supply"
+    ]
+  },
+  "payload": {
+    "header": {
+      "documentType": {
+        "base": "tax_invoice",
+        "modifiers": [
+          "continuous_supply"
+        ]
+      },
+      "documentNumber": "ADT-TEST-0005",
+      "uuid": "5aa8231c-19b0-5aa8-9972-7a00a15c6659",
+      "issueDate": "2026-12-04",
+      "currency": "USD",
+      "taxCurrency": "AED",
+      "exchangeRate": {
+        "rate": 3.6725
+      },
+      "dueDate": "2027-01-03",
+      "invoicePeriod": {
+        "startDate": "2026-11-01",
+        "endDate": "2026-11-30",
+        "frequency": "MONTHLY"
+      }
+    },
+    "parties": {
+      "seller": {
+        "name": "Aditum Sample Seller LLC",
+        "peppolId": "1234567890",
+        "taxIds": [
+          {
+            "type": "VAT",
+            "value": "123456789000003"
+          }
+        ],
+        "registrationNumbers": [
+          {
+            "type": "TL",
+            "value": "CN-1234567"
+          }
+        ],
+        "address": {
+          "addressLine1": "Al Maryah Island",
+          "addressLine2": "ADGM Square",
+          "city": "Abu Dhabi",
+          "postalCode": "00000",
+          "stateOrProvince": "AUH",
+          "country": "AE"
+        },
+        "contact": {
+          "phone": "+97125550100",
+          "email": "billing@seller.example"
+        }
+      },
+      "buyer": {
+        "name": "Gulf Sample Fund LLC",
+        "partyId": "C00010",
+        "peppolId": "1009876543",
+        "taxIds": [
+          {
+            "type": "VAT",
+            "value": "100987654300003"
+          }
+        ],
+        "registrationNumbers": [
+          {
+            "type": "TL",
+            "value": "CN-7654321"
+          }
+        ],
+        "address": {
+          "addressLine1": "Sheikh Zayed Road",
+          "addressLine2": "DIFC",
+          "city": "Dubai",
+          "postalCode": "00000",
+          "stateOrProvince": "DXB",
+          "country": "AE"
+        },
+        "contact": {
+          "name": "Fund Accounts",
+          "phone": "+97145550199",
+          "email": "ap@fund.example"
+        }
+      },
+      "delivery": {
+        "address": {
+          "addressLine1": "Sheikh Zayed Road",
+          "addressLine2": "DIFC",
+          "city": "Dubai",
+          "postalCode": "00000",
+          "stateOrProvince": "DXB",
+          "country": "AE"
+        }
+      }
+    },
+    "lineItems": [
+      {
+        "id": "1",
+        "name": "Monthly management fee - November 2026",
+        "description": "Monthly management fee - November 2026",
+        "quantity": 1,
+        "unitCode": "C62",
+        "price": {
+          "amount": 9000.0,
+          "grossPrice": 9000.0,
+          "baseQuantity": 1
+        },
+        "lineTaxableValue": 9000.0,
+        "taxAmount": 450.0,
+        "lineTotal": 9450.0,
+        "taxCategory": "S",
+        "taxRate": 5,
+        "extensions": {
+          "ae_itemType": "Services",
+          "ae_lineAmountInAED": 33052.5,
+          "ae_vatLineAmountInAED": 1652.63
+        }
+      }
+    ],
+    "taxTotals": [
+      {
+        "taxAmount": 450.0,
+        "taxSubtotals": [
+          {
+            "taxableAmount": 9000.0,
+            "taxAmount": 450.0,
+            "taxCategory": "S",
+            "percent": 5
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "totalLineTaxableAmount": 9000.0,
+      "totalAmountExcludingTax": 9000.0,
+      "totalTaxAmount": 450.0,
+      "totalAmountIncludingTax": 9450.0,
+      "amountDue": 9450.0
+    },
+    "payment": {
+      "paymentMeans": [
+        {
+          "paymentMeansCode": "CREDIT_TRANSFER",
+          "remittanceInfo": "ADT-TEST-0005",
+          "creditTransferInfo": {
+            "payeeFinancialAccountId": "AE070331234567890123456",
+            "payeeAccountName": "Aditum Sample Seller LLC",
+            "payeeServiceProviderId": "EBILAEAD"
+          }
+        }
+      ],
+      "paymentTerms": [
+        {
+          "note": "30 days"
+        }
+      ]
+    },
+    "extensions": {
+      "peppol_seller_peppolIdScheme": "0235",
+      "peppol_buyer_peppolIdScheme": "0235",
+      "ae_seller_authorityName": "ADGM Registration Authority",
+      "ae_buyer_authorityName": "Dubai Economy and Tourism",
+      "ae_totalAmountIncludingTaxInAED": 34705.13,
+      "peppol_totalTaxAmountInTaxCurrency": 1652.63
+    }
+  }
+}

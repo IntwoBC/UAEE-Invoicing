@@ -1,0 +1,163 @@
+ {
+        "country": "AE",
+        "environment": "sandbox",
+        "purpose": "invoicing",
+        "source": "Microsoft Dynamics Business Central:V1",
+        "documentType": {
+            "base": "tax_invoice",
+            "modifiers": []
+        },
+        "payload": {
+            "payload": {
+                "header": {
+                    "documentType": {
+                        "base": "tax_invoice",
+                        "modifiers": []
+                    },
+                    "documentNumber": "2026-0037",
+                    "uuid": "10e2dd33-b5f4-f111-84e4-70a8a522b1e3",
+                    "issueDate": "2026-12-10",
+                    "currency": "EUR",
+                    "taxCurrency": "AED",
+                    "exchangeRate": {
+                        "rate": 3.991848
+                    },
+                    "dueDate": "2026-12-10"
+                },
+                "parties": {
+                    "seller": {
+                        "name": "Aditum Investment Management Limited",
+                        "peppolId": "1005704950",
+                        "taxIds": [
+                            {
+                                "type": "VAT",
+                                "value": "100570495000003"
+                            }
+                        ],
+                        "registrationNumbers": [
+                            {
+                                "type": "TL",
+                                "value": "CL2833"
+                            }
+                        ],
+                        "address": {
+                            "addressLine1": "Office 603 - 606, Level 6, Tower 3 - DIFC Square",
+                            "addressLine2": "Dubai International Financial Centre",
+                            "city": "Dubai",
+                            "postalCode": "506605",
+                            "stateOrProvince": "AJM",
+                            "country": "AE"
+                        },
+                        "contact": {
+                            "phone": "+971 4 875 3713",
+                            "email": "finance@aditumim.com"
+                        }
+                    },
+                    "buyer": {
+                        "name": "E-INV TEST – UAE VAT Registered with Peppol ID",
+                        "peppolId": "1002345678",
+                        "taxIds": [
+                            {
+                                "type": "VAT",
+                                "value": "100234567800003"
+                            }
+                        ],
+                        "registrationNumbers": [
+                            {
+                                "type": "TL",
+                                "value": "TL-100234"
+                            }
+                        ],
+                        "address": {
+                            "addressLine1": "Sheikh Zayed Road, Tower A, Office 1001",
+                            "city": "Dubai",
+                            "stateOrProvince": "DXB",
+                            "country": "AE"
+                        },
+                        "contact": {
+                            "phone": "+971 4 000 0001",
+                            "email": "td01@testfund01.example.com"
+                        }
+                    },
+                    "delivery": {
+                        "address": {
+                            "addressLine1": "Sheikh Zayed Road, Tower A, Office 1001",
+                            "city": "Dubai",
+                            "stateOrProvince": "DXB",
+                            "country": "AE"
+                        }
+                    }
+                },
+                "lineItems": [
+                    {
+                        "id": "1",
+                        "name": "Revenue - Management Fees",
+                        "description": "Revenue - Management Fees",
+                        "quantity": 1.0,
+                        "unitCode": "E48",
+                        "price": {
+                            "amount": 1000.0,
+                            "grossPrice": 1000.0,
+                            "baseQuantity": 1
+                        },
+                        "lineTaxableValue": 1000.0,
+                        "taxAmount": 50.0,
+                        "lineTotal": 1050.0,
+                        "taxCategory": "S",
+                        "taxRate": 5.0,
+                        "extensions": {
+                            "ae_itemType": "Services",
+                            "ae_lineAmountInAED": 3991.85,
+                            "ae_vatLineAmountInAED": 199.59
+                        }
+                    }
+                ],
+                "taxTotals": [
+                    {
+                        "taxAmount": 50.0,
+                        "taxSubtotals": [
+                            {
+                                "taxableAmount": 1000.0,
+                                "taxAmount": 50.0,
+                                "taxCategory": "S",
+                                "percent": 5.0
+                            }
+                        ]
+                    }
+                ],
+                "totals": {
+                    "totalLineTaxableAmount": 1000.0,
+                    "totalAmountExcludingTax": 1000.0,
+                    "totalTaxAmount": 50.0,
+                    "totalAmountIncludingTax": 1050.0,
+                    "amountDue": 1050.0
+                },
+                "payment": {
+                    "paymentMeans": [
+                        {
+                            "paymentMeansCode": "CREDIT_TRANSFER",
+                            "remittanceInfo": "2026-0037",
+                            "creditTransferInfo": {
+                                "payeeFinancialAccountId": "AE520400000182913755004",
+                                "payeeFinancialAccountName": "Aditum Investment Management Limited",
+                                "payeeServiceProviderId": "NRAKAEAK"
+                            }
+                        }
+                    ],
+                    "paymentTerms": [
+                        {
+                            "note": "Due on Receipt"
+                        }
+                    ]
+                },
+                "extensions": {
+                    "peppol_seller_peppolIdScheme": "0235",
+                    "ae_seller_authorityName": "Dubai Financial Services Authority (DFSA)",
+                    "peppol_buyer_peppolIdScheme": "0235",
+                    "ae_buyer_authorityName": "Dubai Department of Economy and Tourism",
+                    "ae_totalAmountIncludingTaxInAED": 4191.44,
+                    "peppol_totalTaxAmountInTaxCurrency": 199.59
+                }
+            }
+        }
+    }

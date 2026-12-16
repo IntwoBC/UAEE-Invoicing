@@ -1,0 +1,163 @@
+{
+  "country": "AE",
+  "environment": "sandbox",
+  "purpose": "invoicing",
+  "source": "aditum-bc:1.0.0",
+  "documentType": {
+    "base": "tax_invoice",
+    "modifiers": [
+      "export"
+    ]
+  },
+  "payload": {
+    "header": {
+      "documentType": {
+        "base": "tax_invoice",
+        "modifiers": [
+          "export"
+        ]
+      },
+      "documentNumber": "ADT-TEST-0002",
+      "uuid": "c4beba33-5746-5bb2-a66c-b89d0a8fc324",
+      "issueDate": "2026-12-04",
+      "currency": "USD",
+      "taxCurrency": "AED",
+      "exchangeRate": {
+        "rate": 3.6725
+      },
+      "dueDate": "2027-01-03"
+    },
+    "parties": {
+      "seller": {
+        "name": "Aditum Sample Seller LLC",
+        "peppolId": "1234567890",
+        "taxIds": [
+          {
+            "type": "VAT",
+            "value": "123456789000003"
+          }
+        ],
+        "registrationNumbers": [
+          {
+            "type": "TL",
+            "value": "CN-1234567"
+          }
+        ],
+        "address": {
+          "addressLine1": "Al Maryah Island",
+          "addressLine2": "ADGM Square",
+          "city": "Abu Dhabi",
+          "postalCode": "00000",
+          "stateOrProvince": "AUH",
+          "country": "AE"
+        },
+        "contact": {
+          "phone": "+97125550100",
+          "email": "billing@seller.example"
+        }
+      },
+      "buyer": {
+        "name": "Cayman Sample Feeder Fund Ltd",
+        "partyId": "C00020",
+        "peppolId": "9999999999",
+        "registrationNumbers": [
+          {
+            "type": "CRN",
+            "value": "KY-123456"
+          }
+        ],
+        "address": {
+          "addressLine1": "94 Solaris Avenue",
+          "city": "George Town",
+          "postalCode": "KY1-1108",
+          "stateOrProvince": "Grand Cayman",
+          "country": "KY"
+        },
+        "contact": {
+          "name": "Fund Administrator",
+          "email": "ap@feeder.example"
+        }
+      },
+      "delivery": {
+        "address": {
+          "addressLine1": "94 Solaris Avenue",
+          "city": "George Town",
+          "postalCode": "KY1-1108",
+          "stateOrProvince": "Grand Cayman",
+          "country": "KY"
+        }
+      }
+    },
+    "lineItems": [
+      {
+        "id": "1",
+        "name": "Investment advisory fee Q4 2026",
+        "description": "Investment advisory fee Q4 2026",
+        "quantity": 1,
+        "unitCode": "C62",
+        "price": {
+          "amount": 15000.0,
+          "grossPrice": 15000.0,
+          "baseQuantity": 1
+        },
+        "lineTaxableValue": 15000.0,
+        "taxAmount": 0.0,
+        "lineTotal": 15000.0,
+        "taxCategory": "Z",
+        "taxRate": 0,
+        "taxExemptionReason": "Zero-rated export of services",
+        "extensions": {
+          "ae_itemType": "Services",
+          "ae_lineAmountInAED": 55087.5,
+          "ae_vatLineAmountInAED": 0.0
+        }
+      }
+    ],
+    "taxTotals": [
+      {
+        "taxAmount": 0.0,
+        "taxSubtotals": [
+          {
+            "taxableAmount": 15000.0,
+            "taxAmount": 0.0,
+            "taxCategory": "Z",
+            "percent": 0,
+            "taxExemptionReason": "Zero-rated export of services"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "totalLineTaxableAmount": 15000.0,
+      "totalAmountExcludingTax": 15000.0,
+      "totalTaxAmount": 0.0,
+      "totalAmountIncludingTax": 15000.0,
+      "amountDue": 15000.0
+    },
+    "payment": {
+      "paymentMeans": [
+        {
+          "paymentMeansCode": "CREDIT_TRANSFER",
+          "remittanceInfo": "ADT-TEST-0002",
+          "creditTransferInfo": {
+            "payeeFinancialAccountId": "AE070331234567890123456",
+            "payeeAccountName": "Aditum Sample Seller LLC",
+            "payeeServiceProviderId": "EBILAEAD"
+          }
+        }
+      ],
+      "paymentTerms": [
+        {
+          "note": "30 days"
+        }
+      ]
+    },
+    "extensions": {
+      "peppol_seller_peppolIdScheme": "0235",
+      "peppol_buyer_peppolIdScheme": "0235",
+      "ae_seller_authorityName": "ADGM Registration Authority",
+      "ae_totalAmountIncludingTaxInAED": 55087.5,
+      "peppol_totalTaxAmountInTaxCurrency": 0.0
+    }
+  }
+}
