@@ -126,6 +126,7 @@ pageextension 50212 "I2I Sales Credit Memo" extends "Sales Credit Memo"
                 {
                     ApplicationArea = All;
                     Caption = 'Validate E-Invoice';
+                    Visible = EInvoicingEnabled;
                     ToolTip = 'Validate this sales credit memo for e-invoice (credit note) requirements before posting.';
                     Image = CreditMemo;
 

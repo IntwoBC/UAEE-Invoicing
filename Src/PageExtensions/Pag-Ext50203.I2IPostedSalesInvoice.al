@@ -74,6 +74,11 @@ pageextension 50203 "I2I Posted Sales Invoice" extends "Posted Sales Invoice"
                 {
                     ApplicationArea = All;
                 }
+                field("I2I Billing Frequency Note"; Rec."I2I Billing Frequency Note")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies how often the supply is billed when Billing Frequency is Others. It is sent to Complyance as the invoice note.';
+                }
                 field("E-Invoice Status"; Rec."I2I E-Invoice Status")
                 {
                     ApplicationArea = All;
@@ -182,6 +187,7 @@ pageextension 50203 "I2I Posted Sales Invoice" extends "Posted Sales Invoice"
                     ApplicationArea = All;
                     Caption = 'Export E-Invoice JSON';
                     ToolTip = 'Export the posted sales invoice as an e-invoice JSON file.';
+                    Visible = InScope;
                     Image = Export;
 
                     trigger OnAction()

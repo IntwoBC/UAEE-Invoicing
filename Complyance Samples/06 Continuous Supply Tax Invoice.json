@@ -29,8 +29,9 @@
       "invoicePeriod": {
         "startDate": "2026-11-01",
         "endDate": "2026-11-30",
-        "frequency": "MONTHLY"
-      }
+        "frequency": "OTHERS"
+      },
+      "additionalNotes": "Billed every 10 weeks as agreed in the service contract"
     },
     "parties": {
       "seller": {

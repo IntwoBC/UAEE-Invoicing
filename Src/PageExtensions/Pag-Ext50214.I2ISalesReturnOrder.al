@@ -149,6 +149,7 @@ pageextension 50214 "I2I Sales Return Order" extends "Sales Return Order"
                 {
                     ApplicationArea = All;
                     Caption = 'Validate E-Invoice';
+                    Visible = EInvoicingEnabled;
                     ToolTip = 'Validate this sales return order for e-invoice (credit note) requirements before posting.';
                     Image = CreditMemo;
 

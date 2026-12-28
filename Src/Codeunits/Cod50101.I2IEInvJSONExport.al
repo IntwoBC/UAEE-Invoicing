@@ -9,7 +9,9 @@ codeunit 50201 "I2I E-Inv. JSON Export"
         OutStream: OutStream;
         FileName: Text;
         JSONText: Text;
+        Helper: Codeunit "I2I E-Inv. Data Helper";
     begin
+        Helper.TestDocumentInScope(DocumentType, DocumentNo);
         if not ErrorDisplay.CheckPostedDocument(DocumentType, DocumentNo) then
             exit;
         JSONText := JSONBuilder.BuildJSON(DocumentNo, DocumentType);

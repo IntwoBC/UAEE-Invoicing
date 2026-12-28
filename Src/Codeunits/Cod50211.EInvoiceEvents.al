@@ -33,6 +33,8 @@ codeunit 50211 "E-Invoice Events"
     begin
         if (Rec.Type <> Rec.Type::"G/L Account") or (Rec."Unit of Measure Code" <> '') then
             exit;
+        if not Helper.IsEnabled() then
+            exit;
 
         DefaultUnitOfMeasureCode := Helper.GetDefaultUnitOfMeasureCode();
         if DefaultUnitOfMeasureCode <> '' then
@@ -49,6 +51,38 @@ codeunit 50211 "E-Invoice Events"
         if not EInvHelper.IsEInvoicingActive(SalesHeader."Posting Date") then
             exit;
         SalesHeader.SetEInvoiceValidated(true);
+    end;
+
+    // Correct, Cancel and Create Corrective Credit Memo copy the posted invoice into a new credit memo and,
+    // for Correct, into a new draft invoice. The copy does not keep the Transaction Type and the continuous
+    // supply fields, so they are taken from the posted invoice here.
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Correct Posted Sales Invoice", OnAfterCreateCopyDocument, '', false, false)]
+    local procedure CopyEInvoiceFieldsOnCorrection(var SalesHeader: Record "Sales Header"; var SalesInvoiceHeader: Record "Sales Invoice Header")
+    var
+        EInvHelper: Codeunit "I2I E-Inv. Data Helper";
+        Changed: Boolean;
+    begin
+        if not EInvHelper.IsEnabled() then
+            exit;
+        if (SalesInvoiceHeader."Transaction Type" <> '') and (SalesHeader."Transaction Type" <> SalesInvoiceHeader."Transaction Type") then begin
+            SalesHeader.Validate("Transaction Type", SalesInvoiceHeader."Transaction Type");
+            Changed := true;
+        end;
+        if (SalesHeader."I2I Billing Frequency" = '') and (SalesInvoiceHeader."I2I Billing Frequency" <> '') then begin
+            SalesHeader."I2I Billing Frequency" := SalesInvoiceHeader."I2I Billing Frequency";
+            Changed := true;
+        end;
+        if (SalesHeader."I2I Billing Frequency Note" = '') and (SalesInvoiceHeader."I2I Billing Frequency Note" <> '') then begin
+            SalesHeader."I2I Billing Frequency Note" := SalesInvoiceHeader."I2I Billing Frequency Note";
+            Changed := true;
+        end;
+        if (SalesHeader."I2I Invoice Period Start Date" = 0D) and (SalesInvoiceHeader."I2I Invoice Period Start Date" <> 0D) then begin
+            SalesHeader."I2I Invoice Period Start Date" := SalesInvoiceHeader."I2I Invoice Period Start Date";
+            SalesHeader."I2I Invoice Period End Date" := SalesInvoiceHeader."I2I Invoice Period End Date";
+            Changed := true;
+        end;
+        if Changed then
+            SalesHeader.Modify(true);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterPostSalesDoc, '', false, false)]

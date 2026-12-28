@@ -116,7 +116,10 @@ tableextension 50203 "I2I Sales Header" extends "Sales Header"
             trigger OnAfterValidate()
             var
                 SalesInvoiceHeader: Record "Sales Invoice Header";
+                EInvHelper: Codeunit "I2I E-Inv. Data Helper";
             begin
+                if not EInvHelper.IsEnabled() then
+                    exit;
                 if Rec."Transaction Type" <> '' then
                     exit;
                 if Rec."Applies-to Doc. Type" <> Rec."Applies-to Doc. Type"::Invoice then
@@ -164,7 +167,11 @@ tableextension 50203 "I2I Sales Header" extends "Sales Header"
 
     // The invoicing period cannot end before it starts (checked only when both dates are filled).
     local procedure CheckInvoicePeriod()
+    var
+        EInvHelper: Codeunit "I2I E-Inv. Data Helper";
     begin
+        if not EInvHelper.IsEnabled() then
+            exit;
         if (Rec."I2I Invoice Period Start Date" = 0D) or (Rec."I2I Invoice Period End Date" = 0D) then
             exit;
         if Rec."I2I Invoice Period End Date" < Rec."I2I Invoice Period Start Date" then

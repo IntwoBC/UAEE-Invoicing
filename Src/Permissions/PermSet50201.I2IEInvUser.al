@@ -42,6 +42,7 @@ permissionset 50201 "I2I E-INV USER"
                   codeunit "I2I E-Invoice Header Mgt." = X,
                   codeunit "I2I E-Inv. Error Display" = X,
                   codeunit "I2I County Caption Service" = X,
+                  codeunit "I2I Aditum Events" = X,
                   page "I2I E-Inv Registration Types" = X,
                   page "I2I Billing Frequencies" = X,
                   page "I2I Counties" = X,
@@ -55,5 +56,6 @@ permissionset 50201 "I2I E-INV USER"
                   page "I2I E-Invoice Activity" = X,
                   page "I2I E-Invoice Log Details" = X,
                   page "I2I E-Invoice Activities" = X,
-                  page "I2I E-Invoice Status Chart" = X;
+                  page "I2I E-Invoice Status Chart" = X,
+                  page "I2I Reason Code" = X;
 }

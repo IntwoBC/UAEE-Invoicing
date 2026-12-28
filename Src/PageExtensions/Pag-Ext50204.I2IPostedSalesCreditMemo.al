@@ -74,6 +74,11 @@ pageextension 50204 "I2I Posted Sales Credit Memo" extends "Posted Sales Credit 
                 {
                     ApplicationArea = All;
                 }
+                field("I2I Billing Frequency Note"; Rec."I2I Billing Frequency Note")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies how often the supply is billed when Billing Frequency is Others. It is sent to Complyance as the invoice note.';
+                }
                 field("E-Invoice Status"; Rec."I2I E-Invoice Status")
                 {
                     ApplicationArea = All;

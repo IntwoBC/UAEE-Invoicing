@@ -139,6 +139,7 @@ pageextension 50202 "I2I Sales Order" extends "Sales Order"
                 {
                     ApplicationArea = All;
                     Caption = 'Validate E-Invoice';
+                    Visible = EInvoicingEnabled;
                     ToolTip = 'Validate this sales order for e-invoice requirements before posting.';
                     Image = Invoice;
 

@@ -99,6 +99,7 @@ page 50219 "I2I E-Invoice List"
             action(Revalidate)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Revalidate';
                 Image = Refresh;
                 ToolTip = 'Re-read the posted document, refresh the header and lines, and run all checks again';
@@ -112,6 +113,7 @@ page 50219 "I2I E-Invoice List"
             action(SendNow)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Send Now';
                 Image = SendTo;
                 ToolTip = 'Revalidate and send this document to Complyance now';
@@ -125,6 +127,7 @@ page 50219 "I2I E-Invoice List"
             action(CheckStatus)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Check Status Now';
                 Image = Status;
                 ToolTip = 'Ask Complyance for the current status of this document';
@@ -138,6 +141,7 @@ page 50219 "I2I E-Invoice List"
             action(ResetToOpen)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Reset to Open';
                 Image = ReOpen;
                 ToolTip = 'Make a rejected or failed document available to the SEND job again';
@@ -229,8 +233,17 @@ page 50219 "I2I E-Invoice List"
 
     var
         HeaderMgt: Codeunit "I2I E-Invoice Header Mgt.";
+        EInvoicingEnabled: Boolean;
         StatusStyle: Text;
         FTAStatusStyle: Text;
+
+    // Revalidate, Send, Check Status and Reset are shown only while e-invoicing is enabled on E-Invoice Setup.
+    trigger OnOpenPage()
+    var
+        Helper: Codeunit "I2I E-Inv. Data Helper";
+    begin
+        EInvoicingEnabled := Helper.IsEnabled();
+    end;
 
     trigger OnAfterGetRecord()
     begin

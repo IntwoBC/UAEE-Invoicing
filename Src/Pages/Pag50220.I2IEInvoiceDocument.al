@@ -94,6 +94,11 @@ page 50220 "I2I E-Invoice Document"
                 {
                     ToolTip = 'Specifies the billing frequency.';
                 }
+                field("Invoice Note"; Rec."Invoice Note")
+                {
+                    ToolTip = 'Specifies the invoice note sent to Complyance. It holds the Billing Frequency Note when Billing Frequency is Others.';
+                    MultiLine = true;
+                }
                 field("Payment Means"; Rec."Payment Means")
                 {
                     ToolTip = 'Specifies the payment means.';
@@ -372,6 +377,7 @@ page 50220 "I2I E-Invoice Document"
             action(Revalidate)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Revalidate';
                 Image = Refresh;
                 ToolTip = 'Re-read the posted document, refresh the header and lines, and run all checks again';
@@ -385,6 +391,7 @@ page 50220 "I2I E-Invoice Document"
             action(SendNow)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Send Now';
                 Image = SendTo;
                 ToolTip = 'Revalidate and send this document to Complyance now';
@@ -398,6 +405,7 @@ page 50220 "I2I E-Invoice Document"
             action(CheckStatus)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Check Status Now';
                 Image = Status;
                 ToolTip = 'Ask Complyance for the current status of this document';
@@ -411,6 +419,7 @@ page 50220 "I2I E-Invoice Document"
             action(ResetToOpen)
             {
                 ApplicationArea = All;
+                Visible = EInvoicingEnabled;
                 Caption = 'Reset to Open';
                 Image = ReOpen;
                 ToolTip = 'Make a rejected or failed document available to the SEND job again';
@@ -502,9 +511,18 @@ page 50220 "I2I E-Invoice Document"
 
     var
         HeaderMgt: Codeunit "I2I E-Invoice Header Mgt.";
+        EInvoicingEnabled: Boolean;
         StatusStyle: Text;
         FTAStatusStyle: Text;
         ResultStyle: Text;
+
+    // Revalidate, Send, Check Status and Reset are shown only while e-invoicing is enabled on E-Invoice Setup.
+    trigger OnOpenPage()
+    var
+        Helper: Codeunit "I2I E-Inv. Data Helper";
+    begin
+        EInvoicingEnabled := Helper.IsEnabled();
+    end;
 
     trigger OnAfterGetRecord()
     begin

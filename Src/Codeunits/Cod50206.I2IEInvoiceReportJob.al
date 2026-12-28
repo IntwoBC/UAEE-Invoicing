@@ -7,7 +7,11 @@ codeunit 50206 "I2I E-Invoice Report Job"
         LogEntry: Record "I2I E-Invoice Log Entry";
         EntryNos: List of [Integer];
         EntryNo: Integer;
+        Helper: Codeunit "I2I E-Inv. Data Helper";
     begin
+        // Nothing is asked from Complyance while e-invoicing is switched off on E-Invoice Setup.
+        if not Helper.IsEnabled() then
+            exit;
         LogEntry.SetRange("I2I Status", LogEntry."I2I Status"::"In Progress");
         LogEntry.SetFilter("I2I Transmission ID", '<>%1', '');
         if LogEntry.FindSet() then
@@ -22,7 +26,9 @@ codeunit 50206 "I2I E-Invoice Report Job"
     procedure CheckDocument(DocumentType: Enum "Sales Document Type"; DocumentNo: Code[20]): Boolean
     var
         LogEntry: Record "I2I E-Invoice Log Entry";
+        Helper: Codeunit "I2I E-Inv. Data Helper";
     begin
+        Helper.TestDocumentInScope(DocumentType, DocumentNo);
         LogEntry.SetRange("I2I Document Type", DocumentType);
         LogEntry.SetRange("I2I Document No.", DocumentNo);
         LogEntry.SetRange("I2I Status", LogEntry."I2I Status"::"In Progress");

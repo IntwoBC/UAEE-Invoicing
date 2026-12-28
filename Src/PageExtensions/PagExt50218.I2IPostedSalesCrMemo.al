@@ -94,6 +94,7 @@ pageextension 50218 "I2I Posted Sales Cr. Memo" extends "Posted Sales Credit Mem
                     ApplicationArea = All;
                     Caption = 'Export E-Invoice JSON';
                     ToolTip = 'Export the posted sales credit memo as an e-invoice JSON file.';
+                    Visible = InScope;
                     Image = Export;
 
                     trigger OnAction()

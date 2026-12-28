@@ -91,6 +91,11 @@ table 50205 "I2I E-Invoice Header"
         {
             Caption = 'Billing Frequency (IBT-008)';
         }
+        // Invoice note sent to Complyance. Holds the Billing Frequency Note when Billing Frequency is Others.
+        field(27; "Invoice Note"; Text[1000])
+        {
+            Caption = 'Invoice Note (IBT-022)';
+        }
         field(24; "Payment Means"; Text[50])
         {
             Caption = 'Payment Means (IBT-081)';

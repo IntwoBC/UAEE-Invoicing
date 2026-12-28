@@ -143,6 +143,7 @@ pageextension 50208 "I2I Sales Invoice" extends "Sales Invoice"
                 {
                     ApplicationArea = All;
                     Caption = 'Validate E-Invoice';
+                    Visible = EInvoicingEnabled;
                     ToolTip = 'Validate this sales invoice for e-invoice requirements before posting.';
                     Image = Invoice;
 

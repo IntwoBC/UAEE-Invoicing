@@ -200,6 +200,8 @@ codeunit 50200 "I2I E-Inv. JSON Builder"
             InvoicePeriod.Add('frequency', BillingFrequency);
         if InvoicePeriod.Keys().Count() > 0 then
             Header.Add('invoicePeriod', InvoicePeriod);
+        // Invoice note (IBT-022): required when Billing Frequency (BTAE-06) is Others. Sent whenever it is filled.
+        AddText(Header, 'additionalNotes', TempSalesHeader."I2I Billing Frequency Note");
     end;
 
     local procedure BuildParties(var Parties: JsonObject; var Extensions: JsonObject; var TempSalesHeader: Record "Sales Header" temporary; Customer: Record Customer)
@@ -357,17 +359,20 @@ codeunit 50200 "I2I E-Inv. JSON Builder"
                     LineItem.Add('taxAmount', LineTax);
                     LineItem.Add('lineTotal', TempSalesLine."Amount Including VAT");
                     LineItem.Add('taxCategory', TaxCategory);
-                    // No rate for exempt (E) or not-subject (O) lines (ALIGNED-IBRP-E-05 / -O-05).
-                    if not (TaxCategory in ['E', 'O']) then
+                    // No rate for exempt (E) or not-subject (O) lines (ALIGNED-IBRP-E-05 / -O-05). The key is still
+                    // sent, as null, on every line: the Complyance mapping reads lineItems[].x as one list, so a key
+                    // missing on one line moves the next line's value onto it (an E line got the 5% of the S line).
+                    if TaxCategory in ['E', 'O'] then
+                        AddNull(LineItem, 'taxRate')
+                    else
                         LineItem.Add('taxRate', TempSalesLine."VAT %");
 
                     ClauseCode := '';
                     ClauseText := '';
-                    if TaxCategory in ['E', 'O'] then begin
+                    if TaxCategory in ['E', 'O'] then
                         Helper.GetVATClause(TempSalesLine, ClauseCode, ClauseText);
-                        AddText(LineItem, 'taxExemptionReason', ClauseText);
-                        AddText(LineItem, 'taxExemptionReasonCode', ClauseCode);
-                    end;
+                    AddTextOrNull(LineItem, 'taxExemptionReason', ClauseText);
+                    AddTextOrNull(LineItem, 'taxExemptionReasonCode', ClauseCode);
 
                     if Helper.IsGoodsLine(TempSalesLine) then begin
                         Classification.Add('code', Helper.GetHSCode(TempSalesLine));
@@ -434,15 +439,18 @@ codeunit 50200 "I2I E-Inv. JSON Builder"
             Subtotal.Add('taxAmount', Value);
             SubtotalCategory.Get(SubtotalKey, Category);
             Subtotal.Add('taxCategory', Category);
-            // No rate in the E / O breakdown (IBR-119, IBR-121).
-            if not (Category in ['E', 'O']) then begin
+            // No rate in the E / O breakdown (IBR-119, IBR-121). Sent as null so every breakdown keeps its own
+            // values in the Complyance mapping (see the line items).
+            if Category in ['E', 'O'] then
+                AddNull(Subtotal, 'percent')
+            else begin
                 SubtotalRate.Get(SubtotalKey, Value);
                 Subtotal.Add('percent', Value);
             end;
             SubtotalReason.Get(SubtotalKey, TextValue);
-            AddText(Subtotal, 'taxExemptionReason', TextValue);
+            AddTextOrNull(Subtotal, 'taxExemptionReason', TextValue);
             SubtotalReasonCode.Get(SubtotalKey, TextValue);
-            AddText(Subtotal, 'taxExemptionReasonCode', TextValue);
+            AddTextOrNull(Subtotal, 'taxExemptionReasonCode', TextValue);
             Subtotals.Add(Subtotal);
         end;
         TaxTotal.Add('taxAmount', TotalTax);
@@ -570,5 +578,23 @@ codeunit 50200 "I2I E-Inv. JSON Builder"
         Value := Helper.TrimText(Value);
         if Value <> '' then
             Target.Add(PropertyName, Value);
+    end;
+
+    // For keys inside arrays (line items, tax breakdowns): always present, null when there is no value.
+    local procedure AddTextOrNull(var Target: JsonObject; PropertyName: Text; Value: Text)
+    begin
+        Value := Helper.TrimText(Value);
+        if Value <> '' then
+            Target.Add(PropertyName, Value)
+        else
+            AddNull(Target, PropertyName);
+    end;
+
+    local procedure AddNull(var Target: JsonObject; PropertyName: Text)
+    var
+        NullValue: JsonValue;
+    begin
+        NullValue.SetValueToNull();
+        Target.Add(PropertyName, NullValue);
     end;
 }

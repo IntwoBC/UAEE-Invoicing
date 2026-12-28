@@ -466,6 +466,20 @@ codeunit 50213 "I2I E-Invoice Header Mgt."
         exit('Standard');
     end;
 
+    // Colour for the ASP Status: green when accepted, red when it failed, yellow while it is still open or in progress.
+    procedure GetASPStatusStyle(ASPStatus: Enum "I2I E-Invoice Status"): Text
+    begin
+        case ASPStatus of
+            ASPStatus::Processed:
+                exit('Favorable');
+            ASPStatus::Failed, ASPStatus::Rejected, ASPStatus::"Validation Error", ASPStatus::Error:
+                exit('Unfavorable');
+            ASPStatus::"In Progress", ASPStatus::Open:
+                exit('Ambiguous');
+        end;
+        exit('Standard');
+    end;
+
     local procedure BuildFailureReason(Data: JsonObject): Text
     var
         Token: JsonToken;
@@ -797,6 +811,7 @@ codeunit 50213 "I2I E-Invoice Header Mgt."
         EInvoiceHeader."Period Start Date" := Dat(Payload, 'header.invoicePeriod.startDate');
         EInvoiceHeader."Period End Date" := Dat(Payload, 'header.invoicePeriod.endDate');
         EInvoiceHeader."Billing Frequency" := CopyStr(Txt(Payload, 'header.invoicePeriod.frequency'), 1, MaxStrLen(EInvoiceHeader."Billing Frequency"));
+        EInvoiceHeader."Invoice Note" := CopyStr(Txt(Payload, 'header.additionalNotes'), 1, MaxStrLen(EInvoiceHeader."Invoice Note"));
         EInvoiceHeader."Payment Means" := CopyStr(Txt(Payload, 'payment.paymentMeans[0].paymentMeansCode'), 1, MaxStrLen(EInvoiceHeader."Payment Means"));
         EInvoiceHeader."Payee IBAN" := CopyStr(Txt(Payload, 'payment.paymentMeans[0].creditTransferInfo.payeeFinancialAccountId'), 1, MaxStrLen(EInvoiceHeader."Payee IBAN"));
         EInvoiceHeader."Payment Terms" := CopyStr(Txt(Payload, 'payment.paymentTerms[0].note'), 1, MaxStrLen(EInvoiceHeader."Payment Terms"));

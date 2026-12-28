@@ -223,7 +223,10 @@ codeunit 50212 "I2I E-Inv. Data Helper"
             exit;
         if not VATClause.Get(VATPostingSetup."VAT Clause Code") then
             exit;
-        ClauseText := VATClause.Code;
+        // Reason text (IBT-185) is the readable Description; the code is only used when no Description is filled.
+        ClauseText := VATClause.Description;
+        if ClauseText = '' then
+            ClauseText := VATClause.Code;
         case VATClause."I2I Exemption Reason Code" of
             VATClause."I2I Exemption Reason Code"::CERTAIN_FINANCIAL_SERVICES:
                 ClauseCode := 'CERTAIN_FINANCIAL_SERVICES';
